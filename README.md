@@ -1,56 +1,65 @@
-# Mwalimu — Offline Edge AI Tutoring Platform
+# Mwalimu: an offline AI teaching platform for Congolese secondary schools
 
-> A solar-powered, fully offline AI tutor for secondary-science students in the DR Congo — running air-gapped on edge hardware with zero internet dependency.
+Mwalimu (Swahili for *teacher*) helps Congolese secondary teachers prepare lessons and helps pupils practise, using AI that runs on one school computer with no internet connection. Answers are grounded in the national textbooks of the Democratic Republic of the Congo, in French.
 
-![Status](https://img.shields.io/badge/status-active%20research-blue) ![Edge AI](https://img.shields.io/badge/Edge%20AI-Jetson%20Orin%20Nano-success) ![License](https://img.shields.io/badge/license-MIT-green)
+**Try it:** online trial at [mwalimu-school.vercel.app](https://mwalimu-school.vercel.app) (a class code is needed to enter; reviewers can ask for a demo code).
 
-**Master's thesis project — Kobe Institute of Computing (KIC), Japan.** Targets TICAD 10 (2028) and UN SDG 4 (Quality Education).
+## The problem
 
-## Overview
+Most Congolese secondary schools have no reliable internet or electricity, and textbooks are scarce. Cloud AI tools need connectivity, cost money per use and answer from foreign curricula. Mwalimu is built offline first, around the official Congolese programme and the EXETAT national exam.
 
-Mwalimu (Swahili for *teacher*) brings curriculum-aligned AI tutoring to classrooms with no reliable electricity or internet. The entire system runs locally on an NVIDIA Jetson Orin Nano powered by solar, so students in low-resource settings get high-quality, French-language science tutoring fully offline.
+## What it does
 
-## Architecture
+**For teachers**
+- Lesson preparation sheets (*fiches de préparation*) and a planning calendar aligned with the official school year
+- A national programme view by class and subject
+- An AI copilot that drafts and checks lessons, quizzes and exercises; the teacher reviews every suggestion
+- An approval screen where teachers accept or reject tutor answers before pupils reuse them
+- A follow-up view showing where pupils struggle, lesson by lesson
 
-A **LangGraph multi-agent pipeline** orchestrates several local LLMs:
+**For pupils**
+- Lessons, quizzes and exercises from the national textbooks
+- An AI tutor inside each lesson that answers from the course material
 
-- **Lead Instructor** — delivers curriculum-aligned explanations and worked examples.
-- **Evaluator** — checks student answers and the pedagogical soundness of responses.
-- **French Language Monitor** — enforces correct, accessible French for the target audience.
-- **Symbolic Solver** — handles exact mathematical reasoning (via Qwen2.5-Math).
+Target classes: Humanités 3 and 4 (formerly 5e and 6e), the last two years before the EXETAT, in the Math-Physique, Bio-Chimie and Littéraire streams.
 
-A **RAG layer** retrieves over local curriculum content and French-language evaluation rubrics to keep tutoring grounded and on-syllabus.
+## How it works
 
-## Tech Stack
+| Part | Offline school version |
+|---|---|
+| Server | Today, one Mac mini (M5 Pro, 48 GB) per school, with a battery for power cuts. We are working on model efficiency so later versions need less hardware |
+| Model | A small open model (Gemma) served locally with Ollama |
+| Grounding | Local retrieval over the digitised textbooks (nomic-embed-text embeddings) |
+| Network | Local Wi-Fi to pupils' and teachers' phones, tablets and computers |
+| Data | The whole school in one SQLite file, backed up on a USB key; records stay in the school |
+| Capacity | About 80 pupils at once per server in our benchmarks |
 
-NVIDIA Jetson Orin Nano · Gemma 3n · Qwen2.5-Math · LangGraph · Ollama · FastAPI · Docker
+An optional satellite link can sync anonymised data and allow remote monitoring. Teaching never depends on it.
 
-## Key Features
+## Curriculum corpus
 
-- Fully **offline / air-gapped** inference — no cloud calls.
-- **Solar-powered** edge deployment for off-grid schools.
-- Multi-agent orchestration of multiple local LLMs.
-- Curriculum-aligned RAG with French-language rubrics.
-- Secondary-science focus (DR Congo national curriculum).
+Nine national textbooks digitised into structured lessons: 10 subjects, 807 lessons and 3,022 quiz questions (September 2026 build).
 
-## Getting Started
+## Status
 
-```bash
-git clone https://github.com/PascalBurume/mwalimu-edge-ai-tutor.git
-cd mwalimu-edge-ai-tutor
-# Pull local models with Ollama
-ollama pull gemma3n
-ollama pull qwen2.5-math
-# Launch the stack
-docker compose up --build
-```
+- Online trial live; teacher feedback sessions held in September 2026
+- Needs assessment with 21 teachers and 9 pupils
+- Two partner schools have confirmed a pilot starting in January 2027
+- Selected for Phase II of the Tools Competition 2027 (Strengthening Teaching track)
 
-## Roadmap
+During the two-school pilot, the online version runs on Claude Sonnet. Its answers are used only as a benchmark to compare with the offline model. The offline model is trained on the national textbooks with open models, never on frontier model outputs.
 
-- [ ] Pilot deployment in Bukavu / Kinshasa secondary schools
-- [ ] Offline analytics dashboard for teachers
-- [ ] Expansion to additional subjects and Swahili/Lingala support
+## Research
+
+- *Offline by Design: Curriculum-Grounded AI Tutoring as a Human Security Response to Educational Exclusion in the DRC*, oral presentation, JAHSS 2026 Annual Conference, Keio University, November 2026
+- A paper evaluating the small offline model on EXETAT questions, submitted to ICIET 2027
 
 ## Author
 
-**Pascal Burume Buhendwa** — Microsoft MVP, AI Systems Engineer · [github.com/PascalBurume](https://github.com/PascalBurume)
+Pascal Burume Buhendwa, M.Sc. Information Systems, Kobe Institute of Computing, Japan. Supervisor: Prof. Mamoru Ito.
+
+[LinkedIn](https://www.linkedin.com/in/pascal-burume-909520218) · [GitHub](https://github.com/PascalBurume)
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
